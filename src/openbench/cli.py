@@ -356,24 +356,61 @@ def build_parser() -> argparse.ArgumentParser:
     )
     history_subparsers = history_parser.add_subparsers(dest="history_action")
     hist_list_parser = history_subparsers.add_parser("list")
-    hist_list_parser.add_argument("--store", type=str, default=None)
-    hist_list_parser.add_argument("--model", type=str, default=None)
-    hist_list_parser.add_argument("--dataset", type=str, default=None)
-    hist_list_parser.add_argument("--format", choices=["text", "json", "csv", "markdown"], default="text")
+    hist_list_parser.add_argument(
+        "--store",
+        type=str,
+        default=None,
+        help="Path to the history JSONL store (default: results/history.jsonl).",
+    )
+    hist_list_parser.add_argument(
+        "--model", type=str, default=None, help="List only the runs that used this model."
+    )
+    hist_list_parser.add_argument(
+        "--dataset", type=str, default=None, help="List only the runs that used this dataset."
+    )
+    hist_list_parser.add_argument(
+        "--format",
+        choices=["text", "json", "csv", "markdown"],
+        default="text",
+        help="Output format (default: text).",
+    )
 
     hist_show_parser = history_subparsers.add_parser("show")
-    hist_show_parser.add_argument("evaluation_id", type=str)
-    hist_show_parser.add_argument("--store", type=str, default=None)
-    hist_show_parser.add_argument("--format", choices=["text", "json"], default="text")
+    hist_show_parser.add_argument(
+        "evaluation_id", type=str, help="Evaluation ID to inspect (from 'openbench history list')."
+    )
+    hist_show_parser.add_argument(
+        "--store",
+        type=str,
+        default=None,
+        help="Path to the history JSONL store (default: results/history.jsonl).",
+    )
+    hist_show_parser.add_argument(
+        "--format", choices=["text", "json"], default="text", help="Output format (default: text)."
+    )
 
     hist_compare_parser = history_subparsers.add_parser(
         "compare",
         help="Show score changes between two recorded evaluations.",
     )
-    hist_compare_parser.add_argument("baseline_id", type=str)
-    hist_compare_parser.add_argument("latest_id", type=str)
-    hist_compare_parser.add_argument("--store", type=str, default=None)
-    hist_compare_parser.add_argument("--format", choices=["text", "json", "markdown"], default="text")
+    hist_compare_parser.add_argument(
+        "baseline_id", type=str, help="Baseline evaluation ID (from 'openbench history list')."
+    )
+    hist_compare_parser.add_argument(
+        "latest_id", type=str, help="Latest evaluation ID (from 'openbench history list')."
+    )
+    hist_compare_parser.add_argument(
+        "--store",
+        type=str,
+        default=None,
+        help="Path to the history JSONL store (default: results/history.jsonl).",
+    )
+    hist_compare_parser.add_argument(
+        "--format",
+        choices=["text", "json", "markdown"],
+        default="text",
+        help="Output format (default: text).",
+    )
 
     # 8. export (v0.2.0 preserved)
     export_parser = subparsers.add_parser(

@@ -91,18 +91,18 @@ List or inspect local historical evaluation runs.
 
 | Argument | Required | Default | Choices | Help |
 | :--- | :---: | :--- | :--- | :--- |
-| `--store` |  |  |  |  |
-| `--model` |  |  |  |  |
-| `--dataset` |  |  |  |  |
-| `--format` |  | `text` | `text`, `json`, `csv`, `markdown` |  |
+| `--store` |  |  |  | Path to the history JSONL store (default: results/history.jsonl). |
+| `--model` |  |  |  | List only the runs that used this model. |
+| `--dataset` |  |  |  | List only the runs that used this dataset. |
+| `--format` |  | `text` | `text`, `json`, `csv`, `markdown` | Output format (default: text). |
 
 ## `openbench history show`
 
 | Argument | Required | Default | Choices | Help |
 | :--- | :---: | :--- | :--- | :--- |
-| `evaluation_id` | yes |  |  |  |
-| `--store` |  |  |  |  |
-| `--format` |  | `text` | `text`, `json` |  |
+| `evaluation_id` | yes |  |  | Evaluation ID to inspect (from 'openbench history list'). |
+| `--store` |  |  |  | Path to the history JSONL store (default: results/history.jsonl). |
+| `--format` |  | `text` | `text`, `json` | Output format (default: text). |
 
 ## `openbench history compare`
 
@@ -110,10 +110,10 @@ Show score changes between two recorded evaluations.
 
 | Argument | Required | Default | Choices | Help |
 | :--- | :---: | :--- | :--- | :--- |
-| `baseline_id` | yes |  |  |  |
-| `latest_id` | yes |  |  |  |
-| `--store` |  |  |  |  |
-| `--format` |  | `text` | `text`, `json`, `markdown` |  |
+| `baseline_id` | yes |  |  | Baseline evaluation ID (from 'openbench history list'). |
+| `latest_id` | yes |  |  | Latest evaluation ID (from 'openbench history list'). |
+| `--store` |  |  |  | Path to the history JSONL store (default: results/history.jsonl). |
+| `--format` |  | `text` | `text`, `json`, `markdown` | Output format (default: text). |
 
 ## `openbench export`
 
