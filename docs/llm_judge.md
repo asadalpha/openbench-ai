@@ -14,8 +14,10 @@ openbench judge --runs run_<a> run_<b> \
   --key prefs/tasks.key.json --annotations annotations.jsonl
 ```
 
-Unless you pass `--format`, the judge writes JSON for `.json`, CSV for `.csv`, and Markdown for
-other filenames or terminal output.
+Unless you pass `--format`, the judge writes JSON for `.json`, CSV for `.csv`, HTML for
+`.html` or `.htm`, and Markdown for other filenames or terminal output. Use `--format html`
+to explicitly select a self-contained report with warnings and per-pair verdicts. In HTML,
+a missing confidence interval appears as `n/a`.
 
 ## What it does
 
