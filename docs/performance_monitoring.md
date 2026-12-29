@@ -241,6 +241,45 @@ Experiment Run: run_82741eeb833f (completed)
 
 The dashboard's run page shows the same `Tokens` and `Estimated cost` for the selected run, without the price source; see [HTML reports and the local dashboard](dashboard.md).
 
+### 4. Compare runs
+
+After running two models, use their run IDs to compare them side by side. Replace `RUN_A`
+and `RUN_B` with the IDs printed by your runs:
+
+```bash
+openbench runs compare RUN_A RUN_B
+```
+
+For example, these lines are from two runs of the `mock` provider on the reasoning sample,
+with invented prices of 0.5/1.5 and 0.8/2 USD per 1,000 prompt/completion tokens:
+
+```text
+- `run_5264c916b324`: Tokens: 526 total, 506 prompt, 20 completion (source: provider_reported) | Estimated cost: 0.283 USD (prices from the command line; tokens reported by the provider) | Cost/item: 0.01415 USD | Median latency: 2 ms | p95 latency: 2 ms
+- `run_ab8e7365bdf4`: Tokens: 526 total, 506 prompt, 20 completion (source: provider_reported) | Estimated cost: 0.4448 USD (prices from the command line; tokens reported by the provider) | Cost/item: 0.02224 USD | Median latency: 2 ms | p95 latency: 2 ms
+```
+
+`Cost/item` is estimated cost per scored item; median and p95 are request latencies in
+milliseconds. Missing values appear as `n/a`, or `null` in JSON. Mock timings vary between runs.
+
+For a paired statistical comparison of the same runs, use:
+
+```bash
+openbench analyze --runs RUN_A RUN_B --format markdown --metrics exact_match
+```
+
+The Arms table from those same mock runs begins:
+
+```text
+| Arm | Model | Version | Provider | Source | Repetitions | Mock | Est. cost | Median latency (ms) |
+|---|---|---|---|---|---|---|---|---|
+| run_5264c916b324 | example-a | 1.0 | mock | run | 1 | yes | 0.283 USD | 2.0 |
+| run_ab8e7365bdf4 | example-b | 1.0 | mock | run | 1 | yes | 0.4448 USD | 2.0 |
+```
+
+The Arms table's cost and latency columns are for reading only; they do not change the
+statistics. See [Compare cost and latency](reading_a_report.md#compare-cost-and-latency)
+for how to interpret them, including missing values and repeat groups.
+
 ### The estimate counts cache hits, and the provider does not
 
 Run the same command a second time and the numbers are identical — `526` tokens, `0.283 USD` — even though all twenty responses came from `.openbench_cache` and the provider was never called. `performance.json` says so directly:
